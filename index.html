@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Percent Lab | Reversing Percent Change</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#142b42;font:16px/1.45 system-ui}header{background:#142b42;color:white;border-bottom:4px solid #e8c675}header>div,main{width:min(1080px,94%);margin:auto}header>div,.flex,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{padding:14px 0}small,.tag{font-weight:750;font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#47617a}header small{color:#e8c675}h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(18px,3vw,24px);margin:0}h2{font-size:clamp(23px,3vw,30px)}button,input,textarea,select{font:inherit;color:inherit;padding:10px 15px;border:1px solid #8da2b5;border-radius:8px;background:white;max-width:100%}button{cursor:pointer;font-weight:650}button:hover{box-shadow:0 0 0 2px #d9ae54}header button{background:#203f5b;border-color:#58718b;font-size:14px}.primary{background:#173b59;color:white;border-color:#173b59}.push{margin-left:auto}:focus-visible{outline:3px solid #1180c4;outline-offset:3px}main{padding:16px 0 40px}section,dialog{background:white;border:1px solid #ccd8e3;border-radius:15px;padding:clamp(14px,2vw,26px);box-shadow:0 5px 16px #142b4207}nav{margin-bottom:15px;gap:5px}nav>*{border:0;border-radius:7px;background:#dfe7ef;padding:9px 12px;font-size:14px;font-weight:650}nav .now{background:#f4d893}nav button{background:#fff}#save{font-size:13px;color:#425b73;margin:0 0 0 auto}.rows{margin:16px 0;border:1px solid #cfdae5;border-radius:12px;overflow:hidden}.row{background:#f7f9fc;padding:12px;display:grid;grid-template-columns:44px 1fr 30%;align-items:center;gap:12px;min-height:84px}.row+.row{border-top:1px solid #cfdae5}.num{border-radius:50%;background:#e1eaf3;width:32px;text-align:center;line-height:32px;font-size:14px;font-weight:bold}.eq{font:clamp(23px,2.3vw,32px) Georgia,serif;display:grid;grid-template-columns:2em 1em 7.6em 1em 3.4em;text-align:center;align-items:center;justify-content:center;white-space:nowrap}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font-size:.82em;line-height:1.16;margin:0 .1em}.frac>span:first-child{border-bottom:2px solid;padding-bottom:3px;margin-bottom:3px}.eq input{width:3.3em;font:inherit;text-align:center;padding:5px 1px;border:1.5px solid #708fa9}.eq .frac input{width:3em}.rep{text-decoration:overline}input:read-only,select:disabled{background:#e2f3ee;color:#125846;opacity:1}.hint{font-size:14px;color:#874010;overflow-wrap:anywhere}.ok{color:#14614c;font-weight:650}.notice,details{background:#fff6df;border-left:4px solid #d7a843;padding:13px 17px;margin:12px 0;border-radius:5px}summary{cursor:pointer;font-weight:bold}footer{margin-top:16px;justify-content:space-between}#msg{color:#8c3e11}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.work{background:#f3f7fb;border:1px solid #d3dfea;border-radius:10px;padding:16px;min-width:0}.work .eq{font-size:clamp(18px,2vw,25px);padding:8px 0;white-space:normal}.work .eq span{overflow-wrap:anywhere;min-width:0}.question{padding:13px 0;border-bottom:1px solid #d3dfea}.question label,.start label{display:block;font-weight:600;margin-bottom:7px}textarea{width:100%;display:block}.question input{width:135px}.start{max-width:770px;margin:4vh auto;padding:clamp(20px,4vw,48px)}.start h2{font-size:clamp(28px,4vw,40px);line-height:1.16;margin:12px 0}.start input{width:100%;margin-top:6px}.start .flex label{flex:1 1 160px}.path{display:flex;align-items:center;justify-content:space-evenly;background:#edf3f8;margin:24px 0;padding:22px 8px;border-radius:12px;font-size:clamp(14px,2vw,21px);font-weight:650}.path b{color:#976105}dialog{width:min(980px,96%);color:inherit}dialog::backdrop{background:#10283dc9}.bar{display:flex;margin:8px 0;font-weight:bold}.bar span{flex:1;text-align:center;background:#244d70;color:white;border-right:1px solid white;padding:10px 0}.bar span:last-child{background:#f3cf7d;color:#142b42}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui}#printout{display:none}
+@media(max-width:960px){.row{grid-template-columns:35px 1fr}.row>div:last-child{grid-column:2}.row>div:empty{display:none}.pair{grid-template-columns:1fr}.eq{font-size:clamp(16px,4.6vw,27px)}#save{margin:0}nav>*{padding:6px}header .push{margin:0}header>div>div{width:100%}}
+@media(max-width:550px){.num{display:none}.row{display:block;padding:12px 3px;min-height:64px}.eq,.work .eq{font-size:min(4.75vw,23px)}.row .hint{padding:5px}.work{padding:8px}nav>*{font-size:12px}.eq input{min-height:34px}header>div{gap:6px}}
+@media print{header,main,dialog{display:none}#printout{display:block;color:black;font-size:11pt}}
+</style>
+<header><div><div><small>Unit 3 · Mathematical investigation</small><h1>Percent Lab — Reversing Percent Change</h1></div><button class="push" id="fs">Full screen</button><button id="reset">Restart</button></div></header>
+<main><div id="save" role="status"></div><div id="app"></div></main><dialog id="review"></dialog><pre id="printout"></pre>
+<script>
+const $=id=>document.getElementById(id),key='percentReverse.HCMS.1',esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const fresh=()=>({p:0,name:'',period:'',a:Array.from({length:6},()=>({v:[],log:[],lock:[],fb:[]}))})
+let s=fresh()
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='✓ Saved in this browser'}catch{$('save').textContent='Saving unavailable. Keep this tab open and download your report at the end.'}}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Full screen is unavailable here. Open the activity in its own tab.')}} 
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'Exit full screen':'Full screen'
+$('reset').onclick=()=>{if(confirm('Erase this student’s saved work and start again?')){s=fresh();save();render()}}
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',titles=['','Evaluate the expressions','Work backward','Build the expressions','Reverse the direction','Compare your results','What makes the return trip work?']
+const questions=['How much did 300 increase to become 375?','How much did 375 decrease to return to 300?','If the change was the same size, why were the percentages different? Explain in one sentence.','What relationship do you notice between the two fractional multipliers?','What is the product of the two multipliers?','“If I increase a price by 25% and then decrease the new price by 25%, I will return to the original price.”','Starting at $300, what price do you get after both changes in the claim?','Use your numbers to explain your decision in one sentence.']
+function field(p,i,label,view=false){
+let a=s.a[p],v=esc(a.v[i]),lock=a.lock[p<5?Math.min(i,2):i]
+if(view)return '<span>'+v+'</span>'
+let attrs='id="v'+i+'" aria-label="'+esc(label)+'" '+(lock?'readonly':'')+' maxlength="30"'
+if(p===5&&[2,3,7].includes(i))return '<textarea id="v'+i+'" maxlength="500" rows="2" '+(s.a[p].done?'readonly':'')+'>'+v+'</textarea>'
+if(p===5&&i===5)return '<select id="v5" '+(lock?'disabled':'')+'><option value="">Choose a position</option>'+['Agree','Disagree'].map(x=>'<option '+(v===x?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+return '<input autocomplete="off" inputmode="'+(p<5&&i>=2&&p>2?'numeric':'decimal')+'" '+attrs+' value="'+v+'">'
+}
+function equations(p,view=false){
+let x=[0,100,150,300,375][p],op=p%2?'＋':'−',f=(i,l)=>field(p,i,l,view),build=p>2
+let mid=['('+x+' × '+(build?f(0,'Percent change'):p===1?'50':'33'+frac(1,3))+'%)',build?f(1,'Decimal multiplier'):p===1?'1.5':'0.<span class="rep" aria-label="repeating 6">6</span>',build?frac(f(2,'Numerator'),f(3,'Denominator')):p===1?frac(3,2):frac(2,3)]
+return mid.map((m,i)=>{let e='<div class="eq"><span>'+x+'</span><span>'+(i?'×':op)+'</span><span>'+m+'</span><span>=</span><span>'+(build?(p===3?375:300):f(i,'Result '+(i+1)))+'</span></div>'
+return view?e:'<div class="row"><span class="num">'+(i+1)+'</span>'+e+feedback(p,i)+'</div>'}).join('')
+}
+function feedback(p,i){let h=s.a[p].fb[i];return '<div class="'+(h?.ok?'ok':'hint')+'">'+esc(h?.msg)+'</div>'}
+function pair(n){return '<div class="pair">'+[n,n+1].map(p=>'<div class="work"><div class="tag">Stage '+p+' · '+(p%2?'Forward':'Backward')+'</div>'+equations(p,true)+'</div>').join('')+'</div>'}
+function number(t){let m=t.trim().match(/^\+?(\d+\.?\d*|\.\d+)$/);if(!m)return null;let [a,b='']=m[1].split('.');return [BigInt(a+b),10n**BigInt(b.length)]}
+function equals(q,a,b=1){return !!q&&q[1]>0n&&q[0]*BigInt(b)===q[1]*BigInt(a)}
+function ratio(t){let m=t.match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/);return m?[BigInt(m[1]),BigInt(m[2])]:null}
+const good=(msg='✓ Correct')=>({ok:true,msg}),bad=(tag,msg)=>({tag,msg})
+function grade(p,i,v,k){
+let t=v[i].trim(),q=number(p===5&&i===6?t.replace(/^[$]\s*/,''):t),back=p%2===0,x=back?375:300,y=back?300:375,r=back?20:25
+let hint=(tag,...lines)=>bad(tag,lines[Math.min(k-1,lines.length-1)])
+if(p===5&&[2,3,7].includes(i))return good('Recorded for teacher review')
+if(p===5&&i===5)return t==='Disagree'?good():hint('Equal rates','Check the price after both changes.','Does the second 25% use the same starting price?','Compare your final price to $300.','Multiply 300 by 1.25, then multiply that result by 0.75. Does it equal 300?')
+if(p>2&&p<5&&i===2){
+if(!v.slice(2,4).every(z=>/^\+?\d+$/.test(z.trim())))return bad('Fraction format','Use a whole number in each part of the fraction.')
+q=[BigInt(t),BigInt(v[3].trim())]
+if(!q[1])return bad('Zero denominator','Division by zero is undefined. What nonzero quantity could represent the whole?')
+if(equals(q,y,x))return good(q[1]===BigInt(back?5:4)?'✓ Correct':'✓ Equivalent. Try simplifying on paper to compare the factors.')
+}else{
+let [n,d]=p===5?(i===6?[1125,4]:[i===4?1:75,1]):p<3?[back?100:150,1]:i?[y,x]:[r,1]
+if(equals(q,n,d))return good()
+if(equals(ratio(t),n,d))return bad('Equivalent form','Equivalent value. Write it as '+(p<5&&p>2&&i?'a decimal.':'a number without a fraction bar.'))
+if(t.includes('%'))return bad('Percent notation',p>2&&p<5&&!i?'The % sign is already printed. Type only the number.':'Enter a number without a percent sign. Check which quantity you need.')
+if(!q)return bad('Number format','Use digits and at most one decimal point. Leave off units and symbols.')
+}
+if(p===5)return i<2?hint('Size of change','How far apart are the amounts?','Use the two endpoints, without a percent sign.','Find the distance between them on a number line.','Subtract the smaller amount from the larger one.'):i===4?hint('Factor product','Which two factors did you use?','Multiply the factors, not the rates of change.','Try the fraction forms.','Multiply tops together and bottoms together, then divide.'):hint('Successive changes','What is the price before the decrease?','Take 25% off the new price.','What part remains after removing a quarter?','Multiply 300 by 1.25. Then multiply that answer by 0.75.')
+if(p<3){
+let a=back?150:100
+if(!i)return hint(equals(q,50)?'Partial expression':'Percent calculation',equals(q,50)?'Did you stop at the parentheses?':'Which operation is outside the parentheses?',back?'What portion does 33⅓% describe?':'What part of 100 is 50%?',back?'Find one third of 150 first.':'Find half of 100 first.',back?'Divide 150 by 3. Subtract that result from 150.':'Divide 100 by 2. Add that result to 100.')
+if(i===1)return hint(back?'Repeating decimal':'Decimal scaling',back?'The bar means the 6 repeats forever. Did you round it?':'Should this product exceed 100?',back?'How does the exact decimal differ from 0.66?':'What does the 1 in 1.5 contribute?',back?'Call the repeating decimal d. Compare 10d and d.':'Split 1.5 into 1 and 0.5.',back?'10d − d = 6, so use 6 ninths. Divide 150 by 9 and multiply by 6 without rounding.':'Multiply 100 by each part and add the two products.')
+return hint('Fraction scaling','Is the factor above or below one?','What does the denominator tell you to divide by?','Divide '+a+' into equal parts before multiplying.',back?'Divide 150 by 3, then take two such parts.':'Divide 100 by 2, then take three such parts.')
+}
+if(i===1&&back&&equals(q,3,4))return hint('Same decrease as increase','Which starting quantity did you use to choose that decrease?','Test the factor on 375. Does it land on 300?','Compare the intended result with the new starting amount.','Divide the target by the start and express the quotient as a decimal.')
+if(!i){
+let end='Find the difference, divide by '+x+', then multiply by 100 to express it as a percent.'
+if(back&&equals(q,25))return hint('Same rate in reverse','Which amount represents 100% now?','The change is the same size. Has the starting amount changed?','What fraction of 375 is the difference between 375 and 300?',end)
+if(equals(q,75))return hint('Amount versus rate','Is 75 an amount or a rate here?','Would a change of 75 always mean 75%?','Compare the difference to '+x+'.',end)
+if(equals(q,r,100))return hint('Decimal versus percent','The box already has a % sign. What does your entry mean?','How many hundredths are in your decimal?','Write the decimal as a fraction out of 100.',end)
+return hint('Percent base','Which number represents the whole here?', 'Are you comparing the change or the final amount to the start?','Compare the distance between the values to '+x+'.',end)
+}
+let end=i===1?'Divide '+y+' by '+x+' and write the quotient as a decimal.':'Put the target over the start and divide both by a common factor.'
+if(i===1&&[25,20,80,125].some(z=>equals(q,z)))return hint('Percent as multiplier','Is this a decimal factor or a number of percent units?','How big would your product be?','Express the entire target as a percent of the start, then divide that percent number by 100.',end)
+if(equals(q,r,100))return hint('Change versus total',back?'Does that give the amount removed or the amount left?':'What does multiplying 300 by this factor find?','Should the product be the change or the entire target?',back?'What portion remains after the decrease?':'How much of the starting amount is still included?',end)
+return hint(equals(q,x,y)?'Reversed factor':'Factor direction',q[0]>q[1]?'Will a factor above one increase or decrease the start?':'How does this factor change the starting amount?', 'Which is larger, the starting amount or the target?', 'Multiply '+x+' by your factor. How does the product compare with '+y+'?',end)
+}
+function check(e){
+e.preventDefault()
+let p=s.p,a=s.a[p],m=p===5?8:p>2?4:3
+if(a.done)return
+for(let j=0;j<m;j++)if(!a.v[j]?.trim()){$('msg').textContent='Complete every box before checking your work.';$('v'+j).focus();return}
+let fb=Array.from({length:p===5?8:3},(_,i)=>a.lock[i]?a.fb[i]:grade(p,i,a.v,a.log.length+1))
+a.log.push({v:a.v.slice(),fb});a.fb=fb.slice();a.lock=fb.map(h=>!!h.ok);a.done=a.lock.every(Boolean)
+if(a.done&&p===5)s.date=new Date().toLocaleString()
+save();render()
+if(!a.done)$('v'+a.lock.indexOf(false)).focus()
+else document.querySelector?.('#task button')?.focus()
+}
+function next(){if(s.p==='bridge')s.p=3;else if(s.a[s.p]?.done)s.p=s.p===2?'bridge':s.p+1;else return
+save();render();scrollTo(0,0)}
+function show(p){$('review').innerHTML='<button class="push" onclick="$(\'review\').close()">Close review</button><h2>Completed work</h2>'+(p===5?questions.map((q,i)=>'<p>'+q+' <b>'+esc(s.a[5].v[i])+'</b></p>').join(''): '<div class="work">'+equations(p,true)+'</div>');$('review').showModal()}
+function render(){
+let p=s.p,a=s.a[p],app=$('app')
+if(!p){app.innerHTML=`<section class="start"><div class="tag">Guided discovery · Unit 3</div><h2>Reversing percent change</h2><p>How can you get back to where you started? Test three expressions, then build your own.</p><div class="path"><span>Evaluate</span><b>→</b><span>Build</span><b>→</b><span>Compare</span></div><form id="begin"><div class="flex"><label>Student name<input id="student" required maxlength="70" value="${esc(s.name)}"></label><label>Class period<input required id="period" maxlength="24" value="${esc(s.period)}"></label></div><p>Check each stage as a set. You can revise as often as you need. Work stays in this browser.</p><button class="primary">Start investigation →</button></form></section>`
+$('begin').oninput=()=>{s.name=$('student').value;s.period=$('period').value;save()}
+$('begin').onsubmit=e=>{e.preventDefault();$('begin').oninput();if(!s.name.trim()||!s.period.trim())return alert('Enter your name and period.');s.p=1;save();render()};return}
+let nav='<nav aria-label="Progress and review">'+[1,2,3,4,5].map(j=>{let l=j===5?'Reflection':'Stage '+j;return s.a[j].done?'<button title="Review" onclick="show('+j+')">✓ '+l+'</button>':'<span class="'+(j===p?'now':'')+'">'+l+'</span>'}).join('')+'</nav>'
+let head=nav+'<section><div class="tag">'+(p==='bridge'?'Part 2 · Your turn':p===6?'Investigation complete':p===5?'Final discovery':p<3?'Part 1 · Evaluate':'Part 2 · Construct')+'</div><h2>'+(titles[p]||'From results to missing values')+'</h2>'
+if(p==='bridge'){app.innerHTML=head+pair(1)+'<div class="notice">Compare both directions. What changed? What stayed the same? Look closely at the percentages and the two fractions.</div><p>Now you’ll know both the starting and ending amounts. Decide what belongs inside each expression.</p><button class="primary" onclick="next()">Continue to Stage 3 →</button></section>';return}
+if(p===6){app.innerHTML=head+`<div class="pair"><div class="work"><h3>300 → 375</h3>Increase by 25% · Multiply by 1.25 or ${frac(5,4)}<div class="bar">${'<span>75</span>'.repeat(4)}<span>+75</span></div>Four equal parts make 300. Adding one more adds ¼ of the start.</div><div class="work"><h3>375 → 300</h3>Decrease by 20% · Multiply by 0.8 or ${frac(4,5)}<div class="bar">${'<span>75</span>'.repeat(4)}<span>−75</span></div>Five equal parts make 375. Removing one takes away ⅕ of the start.</div></div><p>The change is 75 each way. The starting amount represents 100%, so changing that amount changes the percentage.</p><div class="notice"><h3>${frac(5,4)} × ${frac(4,5)} = 1 &nbsp; &nbsp; 1.25 × 0.8 = 1</h3>These factors are reciprocals. To undo multiplication by any nonzero number, multiply by its reciprocal. Together they multiply the starting amount by 1.</div><p><b>Checking the claim</b> &nbsp; $300 × 1.25 = $375. Then $375 × 0.75 = $281.25. The second 25% takes away $93.75, more than the $75 added.</p><footer><button class="primary" onclick="download()">Download report</button><button onclick="window.print()">Print report</button></footer><details><summary>View report · written responses need teacher review</summary><pre>${esc(report())}</pre></details></section>`;$('printout').textContent=report();return}
+let body=p<5?'<p>'+(p<3?'Evaluate each expression. Enter all three results before checking.':'Complete all three equations. Use a percent, a decimal and a fraction, in that order.')+'</p><div class="rows">'+equations(p)+'</div>':pair(3)+'<p>Compare both directions. Your teacher will read your short explanations.</p>'+questions.map((q,i)=>'<div class="question"><label for="v'+i+'">'+(['1','2','3','4','5','6a','6b','6c'][i])+'. '+q+'</label>'+field(p,i,q)+feedback(p,i)+'</div>').join('')
+let tail=a.done?'<div class="notice">'+['','What do you notice about the three results? How are the expressions connected?','What stayed the same when you worked backward? Compare both stages next.','How does each equation take you from 300 to 375?','What do you notice about the two directions? Compare them next.','Numerical answers and selection checked. Your explanations are saved for teacher review.'][p]+'</div><button class="primary" type="button" onclick="next()">'+['','Continue to Stage 2','Compare Stages 1 and 2','Continue to Stage 4','Continue to reflection','See the discovery'][p]+' →</button>':(a.log.length>=4?'<details ontoggle="if(this.open){s.a[s.p].example=true;save()}"><summary>See a different example · Ask your teacher if you’re still stuck</summary>From 40 to 80, the change is 40. Compare 40 ÷ 40 = 1, or 100%. Add 40 to 40, or multiply by 80/40 = 2. Returning from 80, the change is 40 ÷ 80 = 50% of the start. Keep half, so 80 × 0.5 = 40. The return factor is 40/80 = 1/2.</details>':'')+'<footer><span id="msg" role="alert">'+(a.log.length?'Review the hints and revise the open boxes.':'')+'</span><button class="primary">Check '+(p===5?'reflection':'stage')+'</button></footer>'
+app.innerHTML=head+'<form id="task">'+body+tail+'</form></section>'
+$('task').onsubmit=check
+$('task').oninput=e=>{let i=+e.target.id.slice(1);a.v[i]=e.target.value;save()}
+}
+function report(){
+let out=['PERCENT LAB — REVERSING PERCENT CHANGE',s.name+'  |  Period '+s.period+'  |  '+s.date,'Complete • 12/12 expressions and 5/5 objective reflection items correct after revisions as needed.','Written reasoning requires teacher review. A final score alone does not establish independence.','']
+for(let p=1;p<=5;p++){
+let a=s.a[p],f=a.log[0],ix=p===5?[0,1,4,5,6]:[0,1,2],n=ix.filter(i=>f.fb[i].ok).length
+out.push((p===5?'Reflection':'Stage '+p)+' • First check '+n+'/'+ix.length+' • Final '+ix.length+'/'+ix.length+' • Attempts '+a.log.length+' • '+(a.log.length===1?'First check without in-app feedback':a.log.length>=4||a.example?'Substantial support':'After feedback'))
+let fmt=v=>p>2&&p<5?v[0]+'% | '+v[1]+' | '+v[2]+'/'+v[3]:v.join(' | ')
+if(p<5)out.push('First → final    '+fmt(f.v)+' → '+fmt(a.v))
+else questions.forEach((q,i)=>out.push(q+'    '+a.v[i]+(a.v[i]!==f.v[i]?' (first response '+f.v[i]+')':'')))
+a.log.forEach((l,j)=>l.fb.forEach((h,i)=>{if(!h.ok)out.push('Check '+(j+1)+' · Item '+(i+1)+' · '+(p>2&&p<5&&i===2?l.v.slice(2).join('/'):l.v[i])+' · Possible issue — '+h.tag+' · '+h.msg)}))
+if(a.example)out.push('Worked example opened')
+out.push('')
+}return out.join('\n')}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'}));a.download='Percent-Lab-'+s.name.replace(/[^a-z0-9]+/gi,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+save();render()
+</script></html>
